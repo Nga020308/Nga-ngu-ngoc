@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khám Phá Thế Giới Thể Thao</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#e3f2fd,#e8f5e9,#fff8e1);color:#263238;min-height:100vh}
+.header{text-align:center;padding:24px 15px 18px;background:linear-gradient(135deg,#1976d2,#42a5f5,#66bb6a);color:#fff;box-shadow:0 5px 18px #0002}
+.header h1{margin:0;font-size:clamp(26px,5vw,43px);text-shadow:2px 3px 0 #0002}.header p{margin:8px 0 0;font-size:18px;font-weight:bold}
+.topbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:15px}
+.info{background:#fff;padding:10px 17px;border-radius:30px;box-shadow:0 4px 12px #0002;font-weight:bold}
+button{border:0;cursor:pointer;font-family:inherit;font-weight:bold;transition:.2s}
+button:hover{transform:translateY(-2px) scale(1.02)}
+.reset{background:#ef6c00;color:#fff;padding:10px 18px;border-radius:22px}
+.download{background:#1565c0;color:#fff;padding:12px 20px;border-radius:25px;box-shadow:0 4px 10px #0003}
+.instruction{max-width:950px;margin:5px auto 20px;padding:15px 20px;background:#ffffffdd;border:3px dashed #42a5f5;border-radius:20px;text-align:center;font-size:17px;line-height:1.5}
+.game{max-width:1200px;margin:auto;padding:10px 15px 35px}
+.sports{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.sport{min-height:145px;border-radius:25px;padding:14px 8px;text-align:center;background:#fff;border:5px solid #fff;box-shadow:0 7px 16px #0002;cursor:pointer;transition:.25s}
+.sport:hover{transform:translateY(-4px) scale(1.02)}
+.sport.selected{transform:scale(1.04);box-shadow:0 0 0 5px #ffca28,0 10px 25px #0003}
+.sport.correctFlash{animation:correctBox .7s}
+.sportIcon{font-size:46px}.sport h2{font-size:18px;margin:6px 0 2px}.sport small{color:#607d8b}
+@keyframes correctBox{50%{transform:scale(1.08);filter:brightness(1.12)}}
+.progressWrap{max-width:750px;margin:12px auto;background:#fff;border-radius:20px;padding:5px;box-shadow:inset 0 1px 5px #0002}
+.progress{height:18px;width:0;border-radius:15px;background:linear-gradient(90deg,#42a5f5,#66bb6a,#ffca28);transition:.5s}
+.status{text-align:center;min-height:36px;font-size:20px;font-weight:bold;margin:10px}
+.cardsTitle{text-align:center;font-size:25px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+.card{background:#fff;min-height:155px;border-radius:22px;padding:15px 10px;text-align:center;border:4px solid #fff;box-shadow:0 6px 15px #0002;cursor:pointer;user-select:none;transition:.25s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 12px 22px #0003}
+.card.selected{border-color:#ffca28;background:#fffde7;transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 4px #ffca28,0 10px 20px #0003}
+.cardIcon{font-size:52px;display:block;margin-bottom:6px}.cardName{font-size:17px;font-weight:bold}.cardHint{font-size:13px;color:#607d8b;margin-top:5px}
+.card.correct{animation:flyAway .8s forwards;pointer-events:none}
+.card.wrong{animation:shake .55s}
+@keyframes flyAway{0%{opacity:1;transform:scale(1)}50%{transform:translateY(-80px) scale(1.15) rotate(8deg)}100%{opacity:0;transform:translateY(-180px) scale(.2)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(12px) rotate(3deg)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.best{text-align:center;margin:18px auto;background:#ffffffbb;width:max-content;max-width:92%;padding:9px 17px;border-radius:20px}
+.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}.overlay.show{display:flex}
+.win{background:#fff;border-radius:30px;padding:35px;max-width:520px;width:100%;text-align:center;box-shadow:0 20px 60px #0005;animation:pop .5s}
+.winEmoji{font-size:70px}.win h2{font-size:32px;color:#2e7d32;margin:10px}.win button{background:#43a047;color:#fff;padding:13px 25px;border-radius:25px;margin-top:10px}
+.firework{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:2000;animation:explode .9s ease-out forwards}
+@keyframes explode{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:850px){.sports{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.sports{grid-template-columns:repeat(2,1fr)}.sport{min-height:130px}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="header">
+<h1>🏆 KHÁM PHÁ THẾ GIỚI THỂ THAO 🌎</h1>
+<p>Trò chơi dành cho những nhà vô địch nhí!</p>
+</header>
+
+<div class="topbar">
+<div class="info">⏱️ Thời gian: <span id="timer">0.0</span>s</div>
+<div class="info">⭐ Điểm: <span id="score">0</span></div>
+<div class="info">🎯 Tiến độ: <span id="done">0</span>/<span id="total">0</span></div>
+<button class="reset" onclick="resetGame()">🔄 Chơi lại</button>
+<button class="download" onclick="downloadGame()">💾 Tải Trò Chơi Về Máy</button>
+</div>
+
+<div class="instruction">
+🎮 <b>Cách chơi:</b> Chọn một thẻ bên dưới, sau đó chọn đúng môn thể thao.
+<br>🌟 Có rất nhiều môn thể thao để khám phá! Hãy trở thành <b>Nhà vô địch thể thao nhí</b>!
+</div>
+
+<main class="game">
+<div class="sports" id="sports"></div>
+
+<div class="progressWrap"><div class="progress" id="progress"></div></div>
+<div class="status" id="status">👆 Hãy chọn một thẻ thể thao để bắt đầu!</div>
+
+<h2 class="cardsTitle">🎒 KHO THẺ THỂ THAO</h2>
+<div class="cards" id="cards"></div>
+
+<div class="best">🏆 Kỷ lục hoàn thành nhanh nhất: <b id="bestTime">Chưa có</b></div>
+</main>
+
+<div class="overlay" id="winOverlay">
+<div class="win">
+<div class="winEmoji">🏆🎉🥇</div>
+<h2>QUÁ TUYỆT VỜI!</h2>
+<p>Em đã khám phá tất cả các môn thể thao!</p>
+<p>⏱️ Thời gian: <b id="finalTime"></b></p>
+<p>⭐ Điểm: <b id="finalScore"></b></p>
+<p id="recordMessage"></p>
+<button onclick="resetGame()">🚀 Chơi lại</button>
+</div>
+</div>
+
+<script>
+/* DỮ LIỆU CÁC MÔN THỂ THAO - DỄ CHỈNH SỬA */
+const SPORTS=[
+{id:"bongda",name:"Bóng đá",icon:"⚽",desc:"Sân cỏ"},
+{id:"bongro",name:"Bóng rổ",icon:"🏀",desc:"Ném bóng vào rổ"},
+{id:"caulong",name:"Cầu lông",icon:"🏸",desc:"Vợt & cầu"},
+{id:"bongban",name:"Bóng bàn",icon:"🏓",desc:"Bóng & vợt nhỏ"},
+{id:"tennis",name:"Quần vợt",icon:"🎾",desc:"Vợt & bóng"},
+{id:"boi",name:"Bơi lội",icon:"🏊",desc:"Đường đua dưới nước"},
+{id:"dapxe",name:"Đua xe đạp",icon:"🚴",desc:"Chinh phục đường đua"},
+{id:"chay",name:"Chạy",icon:"🏃",desc:"Bứt phá tốc độ"},
+{id:"gym",name:"Thể dục dụng cụ",icon:"🤸",desc:"Sức mạnh & sự dẻo dai"},
+{id:"vo",name:"Võ thuật",icon:"🥋",desc:"Kỷ luật & tự vệ"},
+{id:"ban",name:"Bắn cung",icon:"🏹",desc:"Ngắm & bắn chính xác"},
+{id:"luot",name:"Lướt sóng",icon:"🏄",desc:"Chinh phục sóng biển"},
+{id:"leo",name:"Leo núi",icon:"🧗",desc:"Chinh phục độ cao"},
+{id:"boi_thuyen",name:"Chèo thuyền",icon:"🚣",desc:"Sức mạnh đồng đội"},
+{id:"bongchay",name:"Bóng chày",icon:"⚾",desc:"Gậy & bóng"},
+{id:"golf",name:"Golf",icon:"⛳",desc:"Đánh bóng vào lỗ"},
+{id:"truotbang",name:"Trượt băng",icon:"⛸️",desc:"Giữ thăng bằng trên băng"},
+{id:"quyềnanh",name:"Quyền Anh",icon:"🥊",desc:"Tốc độ & kỹ thuật"}
+];
+
+/* Các thẻ câu hỏi */
+const CARDS=[
+{name:"Quả bóng tròn trên sân cỏ",icon:"⚽",sport:"bongda"},
+{name:"Ném bóng vào chiếc rổ cao",icon:"🏀",sport:"bongro"},
+{name:"Dùng vợt đánh quả cầu",icon:"🏸",sport:"caulong"},
+{name:"Quả bóng nhỏ màu trắng",icon:"🏓",sport:"bongban"},
+{name:"Quả bóng màu vàng có lông",icon:"🎾",sport:"tennis"},
+{name:"Vận động viên thi đấu dưới nước",icon:"🏊",sport:"boi"},
+{name:"Đạp xe thật nhanh",icon:"🚴",sport:"dapxe"},
+{name:"Bứt tốc trên đường chạy",icon:"🏃",sport:"chay"},
+{name:"Nhảy và nhào lộn",icon:"🤸",sport:"gym"},
+{name:"Trang phục võ phục",icon:"🥋",sport:"vo"},
+{name:"Cung và mũi tên",icon:"🏹",sport:"ban"},
+{name:"Đứng trên ván giữa biển",icon:"🏄",sport:"luot"},
+{name:"Dây an toàn và vách đá",icon:"🧗",sport:"leo"},
+{name:"Chèo thuyền trên sông",icon:"🚣",sport:"boi_thuyen"},
+{name:"Gậy đánh quả bóng nhỏ",icon:"⚾",sport:"bongchay"},
+{name:"Đánh bóng hướng về lỗ",icon:"⛳",sport:"golf"},
+{name:"Trượt trên mặt băng",icon:"⛸️",sport:"truotbang"},
+{name:"Găng tay thi đấu",icon:"🥊",sport:"quyềnanh"},
+{name:"Cầu thủ dẫn bóng bằng chân",icon:"⚽",sport:"bongda"},
+{name:"Vận động viên bật nhảy ném rổ",icon:"🏀",sport:"bongro"},
+{name:"Người chơi dùng hai cây vợt",icon:"🏸",sport:"caulong"},
+{name:"Vận động viên lao xuống nước",icon:"🏊",sport:"boi"},
+{name:"Người chạy về đích",icon:"🏃",sport:"chay"},
+{name:"Vận động viên vượt qua vách đá",icon:"🧗",sport:"leo"}
+];
+
+let cards=[],selectedCard=null,selectedSport=null,score=0,completed=0,startTime=null,timerInterval=null,gameFinished=false;
+const $=id=>document.getElementById(id);
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+function renderSports(){
+const box=$("sports");box.innerHTML="";
+SPORTS.forEach(s=>{
+const el=document.createElement("div");
+el.className="sport";el.dataset.sport=s.id;
+el.innerHTML=`<div class="sportIcon">${s.icon}</div><h2>${s.name}</h2><small>${s.desc}</small>`;
+el.onclick=()=>chooseSport(s.id,el);
+box.appendChild(el);
+});
+}
+
+function renderCards(){
+const box=$("cards");box.innerHTML="";
+cards=shuffle(CARDS);
+cards.forEach((item,index)=>{
+const el=document.createElement("div");
+el.className="card";el.dataset.index=index;
+const sport=SPORTS.find(s=>s.id===item.sport);
+el.innerHTML=`<span class="cardIcon">${item.icon}</span><div class="cardName">${item.name}</div><div class="cardHint">Gợi ý: ${sport.name}</div>`;
+el.addEventListener("click",()=>{
+if(gameFinished||el.classList.contains("correct"))return;
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
+el.classList.add("selected");
+selectedCard={item,index,element:el};
+document.querySelectorAll(".sport").forEach(s=>s.classList.remove("selected"));
+selectedSport=null;
+$("status").textContent="🎯 Hãy chọn môn thể thao phù hợp!";
+});
+box.appendChild(el);
+});
+}
+
+function chooseSport(id,el){
+if(gameFinished)return;
+document.querySelectorAll(".sport").forEach(s=>s.classList.remove("selected"));
+el.classList.add("selected");
+selectedSport=id;
+if(!selectedCard){
+$("status").textContent="👆 Hãy chọn một thẻ trước nhé!";
+setTimeout(()=>el.classList.remove("selected"),700);
+return;
+}
+checkAnswer();
+}
+
+function checkAnswer(){
+const {item,element}=selectedCard;
+if(item.sport===selectedSport){
+score+=10;completed++;
+$("score").textContent=score;
+$("done").textContent=completed;
+$("progress").style.width=(completed/cards.length*100)+"%";
+element.classList.remove("selected");element.classList.add("correct");
+const sportEl=document.querySelector(`[data-sport="${selectedSport}"]`);
+sportEl.classList.add("correctFlash");
+createFireworks(element);
+const sport=SPORTS.find(s=>s.id===item.sport);
+$("status").textContent=`🎉 Chính xác! Đây là ${sport.name}!`;
+setTimeout(()=>document.querySelectorAll(".sport").forEach(s=>s.classList.remove("correctFlash")),800);
+selectedCard=null;selectedSport=null;
+if(completed===cards.length)finishGame();
+}else{
+element.classList.remove("wrong");void element.offsetWidth;element.classList.add("wrong");
+$("status").textContent="❌ Chưa đúng! Hãy suy nghĩ và thử lại nhé.";
+setTimeout(()=>element.classList.remove("wrong"),600);
+}
+}
+
+function createFireworks(target){
+const r=target.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+for(let i=0;i<26;i++){
+const p=document.createElement("div");p.className="firework";
+p.style.left=cx+"px";p.style.top=cy+"px";
+const a=Math.PI*2*i/26,d=70+Math.random()*110;
+p.style.setProperty("--x",Math.cos(a)*d+"px");
+p.style.setProperty("--y",Math.sin(a)*d+"px");
+p.style.background=["#ff5252","#ffca28","#42a5f5","#66bb6a","#ab47bc"][Math.floor(Math.random()*5)];
+document.body.appendChild(p);setTimeout(()=>p.remove(),950);
+}
+}
+
+function updateTimer(){
+if(!startTime||gameFinished)return;
+$("timer").textContent=((Date.now()-startTime)/1000).toFixed(1);
+}
+
+function finishGame(){
+gameFinished=true;clearInterval(timerInterval);
+const time=(Date.now()-startTime)/1000;
+$("finalTime").textContent=time.toFixed(1)+" giây";
+$("finalScore").textContent=score+" điểm";
+const old=parseFloat(localStorage.getItem("theThaoBestTime"));
+if(!old||time<old){
+localStorage.setItem("theThaoBestTime",time);
+$("recordMessage").textContent="🌟 KỶ LỤC MỚI! Em là nhà vô địch tốc độ!";
+}else{
+$("recordMessage").textContent=`🏆 Kỷ lục hiện tại: ${old.toFixed(1)} giây`;
+}
+loadBest();
+setTimeout(()=>$("winOverlay").classList.add("show"),900);
+}
+
+function loadBest(){
+const best=localStorage.getItem("theThaoBestTime");
+$("bestTime").textContent=best?parseFloat(best).toFixed(1)+" giây":"Chưa có";
+}
+
+function resetGame(){
+clearInterval(timerInterval);
+score=0;completed=0;selectedCard=null;selectedSport=null;gameFinished=false;
+$("score").textContent=0;$("done").textContent=0;$("timer").textContent="0.0";
+$("progress").style.width="0%";$("status").textContent="👆 Hãy chọn một thẻ thể thao để bắt đầu!";
+$("winOverlay").classList.remove("show");
+startTime=Date.now();renderCards();loadBest();timerInterval=setInterval(updateTimer,100);
+}
+
+function downloadGame(){
+const clone=document.documentElement.cloneNode(true);
+clone.querySelector("#winOverlay")?.classList.remove("show");
+const html="<!DOCTYPE html>\n"+clone.outerHTML;
+const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="TheThao_TieuHoc_Offline.html";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+$("status").textContent="💾 Đã tạo file TheThao_TieuHoc_Offline.html để học Offline!";
+}
+
+renderSports();
+loadBest();
+resetGame();
+</script>
+</body>
+</html>
